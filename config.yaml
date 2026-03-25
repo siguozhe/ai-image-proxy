@@ -1,0 +1,76 @@
+# AI Image Proxy Configuration
+# See config.example.yaml for documentation
+
+server:
+  host: "0.0.0.0"
+  port: 7888
+  debug: false
+  cors: true
+
+providers:
+  dashscope:
+    enabled: true
+    prefix: "dashscope-"
+    api_key: "${DASHSCOPE_API_KEY}"
+    base_url: "https://dashscope.aliyuncs.com"
+    timeout: 120
+    models:
+      # New API models (wan2.6, qwen-image)
+      - name: "wan2.6-t2i"
+        alias: "wan2.6-image"
+        max_images: 4
+        default_size: "1280*1280"
+        sync: true
+      - name: "wan2.6-image"
+        max_images: 4
+        default_size: "1280*1280"
+        sync: false
+      - name: "qwen-image-2.0-pro"
+        max_images: 4
+        default_size: "1024*1024"
+        sync: true
+      - name: "qwen-image"
+        max_images: 4
+        default_size: "1024*1024"
+        sync: true
+      - name: "z-image-turbo"
+        max_images: 4
+        default_size: "1024*1536"
+        sync: true
+      # Old API models (wan2.5, wan2.2)
+      - name: "wan2.5-t2i-preview"
+        max_images: 4
+        default_size: "1280*1280"
+        sync: false
+      - name: "wan2.2-t2i-flash"
+        max_images: 4
+        default_size: "1024*1024"
+        sync: false
+
+  volcengine:
+    enabled: true
+    prefix: "volcengine-"
+    api_key: "${ARK_API_KEY}"
+    base_url: "https://ark.cn-beijing.volces.com/api/v3"
+    timeout: 120
+    models:
+      - name: "doubao-seedream-5-0-260128"
+        alias: "seedream-5"
+        max_images: 4
+        default_size: "2048x2048"
+      - name: "doubao-seedream-4-5-251128"
+        alias: "seedream-4.5"
+        max_images: 4
+        default_size: "2048x2048"
+      - name: "doubao-seedream-4-0-250828"
+        alias: "seedream-4"
+        max_images: 4
+        default_size: "2048x2048"
+      - name: "doubao-seedream-3-0-t2i-250415"
+        alias: "seedream-3"
+        max_images: 4
+        default_size: "2048x2048"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

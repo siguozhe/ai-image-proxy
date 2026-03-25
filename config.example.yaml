@@ -1,0 +1,50 @@
+# AI Image Proxy Configuration Template
+# Copy this file to config.yaml and fill in your API keys
+#
+# Environment Variables:
+#   - DASHSCOPE_API_KEY: Your DashScope API key from https://dashscope.console.aliyun.com/
+#   - ARK_API_KEY: Your Volcengine Ark API key from https://console.volcengine.com/ark
+#
+# Configuration Syntax:
+#   - ${VAR} - Use environment variable VAR (empty string if not set)
+#   - ${VAR:-default} - Use VAR if set, otherwise use "default"
+
+server:
+  host: "0.0.0.0"          # Listen address
+  port: 7888               # Service port
+  debug: false             # Enable Flask debug mode
+  cors: true               # Enable CORS for browser clients
+
+providers:
+  dashscope:
+    enabled: true                     # Enable/disable this provider
+    prefix: "dashscope-"              # Model name prefix for routing
+    api_key: "${DASHSCOPE_API_KEY}"   # API key (use env var for security)
+    base_url: "https://dashscope.aliyuncs.com"
+    timeout: 120                      # Request timeout in seconds
+    models:                           # Available models (see https://help.aliyun.com/zh/dashscope/)
+      - name: "wan2.6-t2i"
+        alias: "wan2.6-image"
+        max_images: 4
+        default_size: "1280*1280"
+      - name: "qwen-image-2.0-pro"
+        max_images: 4
+        default_size: "1024*1024"
+      # Add more models as needed...
+
+  volcengine:
+    enabled: true
+    prefix: "volcengine-"
+    api_key: "${ARK_API_KEY}"
+    base_url: "https://ark.cn-beijing.volces.com/api/v3"
+    timeout: 120
+    models:
+      - name: "doubao-seedream-5-0-260128"
+        alias: "seedream-5"
+        max_images: 4
+        default_size: "2K"
+      # Add more models as needed...
+
+logging:
+  level: "INFO"            # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

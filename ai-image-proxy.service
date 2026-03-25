@@ -1,0 +1,42 @@
+[Unit]
+Description=AI Image Proxy - Unified OpenAI-compatible API for image generation
+Documentation=https://github.com/anthropics/claude-code
+After=network.target
+
+[Service]
+Type=exec
+# Working directory - update this to your actual installation path
+WorkingDirectory=%h/下载/zotero-fangan/ai-image-proxy
+
+# Environment variables (required for API keys)
+# Set these in ~/.config/environment.d/ai-image-proxy.conf
+EnvironmentFile=%h/.config/environment.d/ai-image-proxy.conf
+
+# Run with gunicorn for production
+ExecStart=/usr/bin/python3 -m gunicorn \
+    --bind 0.0.0.0:7888 \
+    --workers 2 \
+    --threads 4 \
+    --timeout 120 \
+    --access-logfile - \
+    --error-logfile - \
+    ai_image_proxy.app:app
+
+# Graceful shutdown
+ExecStop=/bin/kill -s TERM $MAINPID
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+# Restart policy
+Restart=on-failure
+RestartSec=5
+
+# Security settings
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/下载/zotero-fangan/ai-image-proxy
+
+[Install]
+WantedBy=default.target
