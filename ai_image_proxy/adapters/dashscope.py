@@ -94,8 +94,10 @@ class DashScopeAdapter(BaseAdapter):
 
     def _is_new_api_model(self, model_name: str) -> bool:
         """Check if model uses new API (generation endpoint)."""
-        # New models: wan2.6-t2i, wan2.6-image, qwen-image*, z-image-turbo
+        # New models: wan2.7-*, wan2.6-*, qwen-image*, z-image-turbo
         new_models = {
+            "wan2.7-image-pro",
+            "wan2.7-image",
             "wan2.6-t2i",
             "wan2.6-image",
             "qwen-image-2.0-pro",

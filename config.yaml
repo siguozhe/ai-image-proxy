@@ -15,6 +15,15 @@ providers:
     base_url: "https://dashscope.aliyuncs.com"
     timeout: 120
     models:
+      # wan2.7 models (支持4K高清输出)
+      - name: "wan2.7-image-pro"
+        max_images: 4
+        default_size: "2048*2048"
+        sync: true
+      - name: "wan2.7-image"
+        max_images: 4
+        default_size: "1280*1280"
+        sync: true
       # New API models (wan2.6, qwen-image)
       - name: "wan2.6-t2i"
         alias: "wan2.6-image"
