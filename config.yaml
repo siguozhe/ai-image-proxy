@@ -36,7 +36,7 @@ providers:
         sync: false
       - name: "qwen-image-2.0-pro"
         max_images: 4
-        default_size: "1024*1024"
+        default_size: "2048*2048"
         sync: true
       - name: "qwen-image"
         max_images: 4
